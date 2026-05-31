@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>77 Store | Premium Texnika Do'koni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Space Grotesk', sans-serif; background-color: #060a14; }
+
+        .glass {
+            background: rgba(13, 20, 35, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: #060a14; }
+        ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 2px; }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(6,10,20,0.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            z-index: 200;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* Hero gradient */
+        .hero-bg {
+            background: radial-gradient(ellipse at 70% 20%, rgba(34,197,94,0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 10% 80%, rgba(59,130,246,0.05) 0%, transparent 50%),
+                        #060a14;
+        }
+
+        /* Product card hover */
+        .prod-card { transition: transform 0.25s ease, border-color 0.25s ease; }
+        .prod-card:active { transform: scale(0.98); }
+
+        /* Touch-friendly buttons */
+        .touch-btn { min-height: 48px; min-width: 48px; }
+
+        /* Glowing badge */
+        .badge-hot { background: #22c55e; color: #000; }
+        .badge-sale { background: #f72585; color: #fff; }
+        .badge-new { background: #3b82f6; color: #fff; }
+
+        /* Cart badge pulse */
+        @keyframes pulse-badge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .cart-badge-pulse { animation: pulse-badge 0.3s ease; }
+
+        /* Modal slide up */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-slide { animation: slideUp 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+
+        /* Section label */
+        .section-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            color: #22c55e;
+            text-transform: uppercase;
+        }
+
+        /* Floating cards anim */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-1 { animation: float 4s ease-in-out infinite; }
+        .float-2 { animation: float 5s ease-in-out infinite 1s; }
+
+        /* Input focus ring */
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #22c55e !important;
+            box-shadow: 0 0 0 3px rgba(34,197,94,0.1);
+        }
+
+        /* Neon glow btn */
+        .btn-neon {
+            background: #22c55e;
+            color: #000;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(34,197,94,0.2);
+        }
+        .btn-neon:active { transform: scale(0.97); box-shadow: 0 2px 8px rgba(34,197,94,0.3); }
+
+        /* Stats ticker */
+        .stat-num { font-family: 'Space Mono', monospace; }
+
+        /* Smooth modal overlay */
+        .modal-overlay {
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        /* Mobile-first product grid */
+        #products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        @media (min-width: 640px) { #products-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+        @media (min-width: 768px) { #products-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1024px) { #products-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+
+        /* Accessories grid */
+        .acc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        @media (min-width: 640px) { .acc-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+        @media (min-width: 1024px) { .acc-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+
+        /* Cart modal - full screen on mobile */
+        .cart-modal-inner {
+            width: 100%;
+            max-width: 460px;
+            max-height: 92vh;
+            border-radius: 24px 24px 0 0;
+            margin-top: auto;
+        }
+        @media (min-width: 640px) {
+            .cart-modal-inner { border-radius: 20px; margin: auto; max-height: 85vh; }
+        }
+
+        /* Sticky filter bar */
+        .filter-bar { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .filter-bar::-webkit-scrollbar { display: none; }
+        .filter-bar-inner { display: flex; gap: 8px; padding-bottom: 2px; white-space: nowrap; }
+
+        /* Admin modal */
+        .admin-modal-inner {
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            border-radius: 20px;
+        }
+
+        /* Toast */
+        .toast-bar {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #22c55e;
+            color: #000;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 10px 20px;
+            border-radius: 50px;
+            z-index: 9999;
+            display: none;
+            white-space: nowrap;
+            box-shadow: 0 4px 20px rgba(34,197,94,0.4);
+        }
+        @keyframes toastAnim {
+            0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+            20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+        }
+        .toast-bar.show { display: block; animation: toastAnim 2.5s ease forwards; }
+    </style>
+</head>
+<body class="text-gray-100 overflow-x-hidden">
+
+<div id="toast" class="toast-bar"></div>
+
+<!-- ===== TOP HEADER (Desktop only) ===== -->
+<header class="hidden md:flex fixed top-0 left-0 w-full z-50 glass border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between w-full">
+        <div class="flex items-center gap-2 text-xl font-extrabold tracking-tight">
+            <span class="text-white">77</span>
+            <span class="text-green-500">Store</span>
+        </div>
+        <nav class="flex space-x-8 text-sm font-medium">
+            <a href="#shop" class="text-gray-400 hover:text-green-400 transition-colors">Katalog</a>
+            <a href="#accessories-section" class="text-gray-400 hover:text-green-400 transition-colors">Aksessuarlar</a>
+            <a href="#about" class="text-gray-400 hover:text-green-400 transition-colors">Biz haqimizda</a>
+        </nav>
+        <div class="flex items-center gap-5 text-gray-300">
+            <button id="admin-panel-btn-desktop" class="hover:text-green-400 transition-colors touch-btn flex items-center justify-center">
+                <i class="fa-regular fa-user text-lg"></i>
+            </button>
+            <button id="cart-btn-desktop" class="relative hover:text-green-400 transition-colors touch-btn flex items-center justify-center">
+                <i class="fa-solid fa-bag-shopping text-lg"></i>
+                <span id="cart-count-desktop" class="absolute -top-1 -right-1 bg-green-500 text-black text-[10px] font-black rounded-full w-4 h-4 flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- ===== MOBILE TOP BAR ===== -->
+<div class="md:hidden fixed top-0 left-0 right-0 z-50 glass border-b border-white/5 px-4 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-1.5 text-lg font-black">
+        <span class="text-white">77</span>
+        <span class="text-green-500">Store</span>
+    </div>
+    <div class="flex items-center gap-3">
+        <button id="admin-panel-btn" class="w-10 h-10 flex items-center justify-center text-gray-300 hover:text-green-400">
+            <i class="fa-regular fa-user text-base"></i>
+        </button>
+        <button id="cart-btn" class="relative w-10 h-10 flex items-center justify-center text-gray-300 hover:text-green-400">
+            <i class="fa-solid fa-bag-shopping text-base"></i>
+            <span id="cart-count" class="absolute top-1 right-1 bg-green-500 text-black text-[9px] font-black rounded-full w-3.5 h-3.5 flex items-center justify-center">0</span>
+        </button>
+    </div>
+</div>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero-bg min-h-screen flex flex-col items-center justify-center relative overflow-hidden pt-14 md:pt-16 pb-24 md:pb-8">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/3 right-0 w-72 h-72 bg-green-500/8 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-1/4 left-0 w-64 h-64 bg-blue-500/5 rounded-full blur-[100px]"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center relative z-10">
+        <!-- Text -->
+        <div class="text-center lg:text-left space-y-5 order-2 lg:order-1">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[10px] font-bold tracking-widest text-green-400 uppercase bg-green-500/10 border border-green-500/15">
+                <span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
+                Yangi Avlod Ekotizimi
+            </span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight text-white leading-[1.1]">
+                Hayotingiz Uchun<br>
+                <span class="bg-gradient-to-r from-white via-gray-200 to-green-400 bg-clip-text text-transparent">Eng Zo'r Texnika</span>
+            </h1>
+            <p class="text-sm sm:text-base text-gray-400 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                Yuqori unumdorlikka ega eng so'nggi gadjetlar va premium aksessuarlarni kashf eting.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-2">
+                <a href="#shop" class="btn-neon touch-btn px-8 py-3.5 rounded-xl text-sm font-bold text-center inline-flex items-center justify-center gap-2">
+                    Do'konni Ko'rish <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+                <a href="#about" class="touch-btn px-6 py-3.5 rounded-xl text-sm font-semibold text-gray-300 border border-white/10 text-center hover:border-green-500/30 transition-colors">
+                    Biz Haqimizda
+                </a>
+            </div>
+        </div>
+
+        <!-- Image -->
+        <div class="relative flex items-center justify-center h-[260px] sm:h-[360px] order-1 lg:order-2">
+            <div class="w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-gradient-to-tr from-green-500/15 to-blue-500/10 absolute blur-2xl animate-pulse"></div>
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
+                 alt="Premium Headphone"
+                 class="w-44 h-44 sm:w-64 sm:h-64 object-cover rounded-[24px] rotate-3 shadow-2xl relative z-10 border border-white/5">
+
+            <!-- Floating Card 1 -->
+            <div class="float-1 absolute top-6 right-4 sm:right-8 glass px-3 py-2.5 rounded-xl shadow-xl flex items-center gap-2.5 z-20">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-green-500/15 flex items-center justify-center text-green-400 text-sm flex-shrink-0">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                    <p class="text-[10px] text-gray-400">Tez yetkazish</p>
+                    <p class="text-xs font-bold text-white">24 soat ichida</p>
+                </div>
+            </div>
+            <!-- Floating Card 2 -->
+            <div class="float-2 absolute bottom-6 left-4 sm:left-8 glass px-3 py-2.5 rounded-xl shadow-xl flex items-center gap-2.5 z-20">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-500/15 flex items-center justify-center text-blue-400 text-sm flex-shrink-0">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <p class="text-[10px] text-gray-400">Rasmiy Kafolat</p>
+                    <p class="text-xs font-bold text-white">1 Yilgacha</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== INFO CARDS ===== -->
+<section class="py-6 bg-[#060a14]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="glass-card rounded-2xl p-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center text-green-400 flex-shrink-0"><i class="fa-solid fa-truck-fast"></i></div>
+                <div>
+                    <h4 class="text-sm font-bold text-white">Bepul Yetkazib Berish</h4>
+                    <p class="text-[11px] text-gray-500 mt-0.5">600,000 so'mdan yuqori buyurtmalarga</p>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center text-green-400 flex-shrink-0"><i class="fa-solid fa-shield"></i></div>
+                <div>
+                    <h4 class="text-sm font-bold text-white">30 Kunlik Kafolat</h4>
+                    <p class="text-[11px] text-gray-500 mt-0.5">100% pulni qaytarib berish kafolati</p>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center text-green-400 flex-shrink-0"><i class="fa-solid fa-headset"></i></div>
+                <div>
+                    <h4 class="text-sm font-bold text-white">24/7 Qo'llab-quvvatlash</h4>
+                    <p class="text-[11px] text-gray-500 mt-0.5">Sizga har qachon yordam berishga tayyor</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SHOP SECTION ===== -->
+<section id="shop" class="py-12 md:py-20 bg-[#060a14] border-t border-white/4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+            <span class="section-label block mb-1">// Bizning Do'kon</span>
+            <div class="flex items-end justify-between gap-4 flex-wrap">
+                <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">Mahsulotlar Katalogi</h2>
+            </div>
+        </div>
+
+        <!-- Category Filters - Scrollable -->
+        <div class="filter-bar mb-6">
+            <div class="filter-bar-inner pb-1">
+                <button onclick="filterProducts('all', this)" class="filter-btn active px-4 py-2 text-xs font-bold rounded-lg bg-green-500 text-black transition-all touch-btn">Hammasi</button>
+                <button onclick="filterProducts('kompyuter', this)" class="filter-btn px-4 py-2 text-xs font-bold rounded-lg bg-white/5 text-gray-300 hover:bg-white/10 transition-all touch-btn">💻 Kompyuterlar</button>
+                <button onclick="filterProducts('noutbook', this)" class="filter-btn px-4 py-2 text-xs font-bold rounded-lg bg-white/5 text-gray-300 hover:bg-white/10 transition-all touch-btn">🖥️ Noutbuklar</button>
+                <button onclick="filterProducts('aksessuar', this)" class="filter-btn px-4 py-2 text-xs font-bold rounded-lg bg-white/5 text-gray-300 hover:bg-white/10 transition-all touch-btn">🎧 Aksessuarlar</button>
+            </div>
+        </div>
+
+        <div id="products-grid">
+            <div class="col-span-full text-center text-gray-500 py-12">
+                <div class="inline-block w-6 h-6 border-2 border-green-500/30 border-t-green-500 rounded-full animate-spin mb-3"></div>
+                <p class="text-sm">Mahsulotlar yuklanmoqda...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== BANNERS ===== -->
+<section class="py-8 bg-[#060a14]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <div class="relative rounded-2xl overflow-hidden h-[160px] sm:h-[220px] flex items-center px-6 sm:px-10"
+             style="background: linear-gradient(rgba(6,10,20,0.88), rgba(6,10,20,0.72)), url('https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1200&q=80') center/cover;">
+            <div class="space-y-2 max-w-sm">
+                <span class="section-label">// Hosildorlikni oshiring</span>
+                <h3 class="text-lg sm:text-2xl font-black text-white leading-tight">Unumdorlikni Yangi<br>Bosqichga Olib Chiqing</h3>
+                <a href="#shop" class="inline-flex items-center gap-1.5 btn-neon text-[11px] font-bold px-4 py-2 rounded-lg uppercase tracking-wide mt-1">
+                    Hozir Ko'rish <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                </a>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+            <div class="relative rounded-2xl overflow-hidden h-[120px] sm:h-[180px] flex items-end p-4 sm:p-6"
+                 style="background: linear-gradient(to top, rgba(6,10,20,0.92), rgba(6,10,20,0.2)), url('https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80') center/cover;">
+                <div class="space-y-1">
+                    <span class="text-[9px] font-bold text-green-400 uppercase tracking-wide">YANGI KELGANLAR</span>
+                    <h4 class="text-sm sm:text-base font-bold text-white">Eng So'nggi Texnikalar</h4>
+                    <a href="#shop" class="text-[10px] text-green-400 font-semibold uppercase tracking-wide hidden sm:block">Ko'rish →</a>
+                </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden h-[120px] sm:h-[180px] flex items-end p-4 sm:p-6"
+                 style="background: linear-gradient(to top, rgba(6,10,20,0.92), rgba(6,10,20,0.2)), url('data:image/jpeg;base64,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') center/cover;">
+                <div class="space-y-1">
+                    <span class="text-[9px] font-bold text-pink-400 uppercase tracking-wide">XIT SAVDOLAR</span>
+                    <h4 class="text-sm sm:text-base font-bold text-white">Ko'p Sotilganlar</h4>
+                    <a href="#shop" class="text-[10px] text-pink-400 font-semibold uppercase tracking-wide hidden sm:block">Ko'rish →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ACCESSORIES ===== -->
+<section id="accessories-section" class="py-12 md:py-20 bg-[#040710] border-t border-white/4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
+            <span class="section-label block mb-1">// Top Aksessuarlar</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">Ommabop Aksessuarlar</h2>
+        </div>
+        <div class="acc-grid">
+            <!-- Aksessuar 1 -->
+            <div class="glass-card rounded-2xl overflow-hidden group flex flex-col relative border border-transparent hover:border-green-500/20 prod-card">
+                <span class="absolute top-3 left-3 z-20 badge-hot text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md">HOT</span>
+                <div class="aspect-square w-full bg-gray-900/50 overflow-hidden">
+                    <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSFRaQLIKMoomGzoCX7_BzhKAiQlNCFB8ged1vMygH699mZ9ISX9BhAWVK4E5JWaTQOj4_l0qGGdAS_yLqZvAqIYNKvgbEE3woHUBNnOce04VUGZ4ETqfas&usqp=CAc"
+                         alt="Klaviatura" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-3 sm:p-4 flex flex-col flex-grow gap-3">
+                    <div>
+                        <span class="text-[9px] font-bold text-green-400 uppercase tracking-widest">aksessuar</span>
+                        <h3 class="text-xs sm:text-sm font-bold text-white mt-0.5 line-clamp-2">RGB Mexanik O'yin Klaviaturasi</h3>
+                        <p class="text-sm sm:text-base font-black text-green-400 mt-1">450,000 so'm</p>
+                    </div>
+                    <button onclick="window.addStaticAccessoryToCart('RGB Mexanik Klaviatura', 450000, 'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSFRaQLIKMoomGzoCX7_BzhKAiQlNCFB8ged1vMygH699mZ9ISX9BhAWVK4E5JWaTQOj4_l0qGGdAS_yLqZvAqIYNKvgbEE3woHUBNnOce04VUGZ4ETqfas&usqp=CAc')"
+                            class="btn-neon w-full py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wide touch-btn flex items-center justify-center gap-1.5">
+                        Sotib olish <i class="fa-solid fa-basket-shopping"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Aksessuar 2 -->
+            <div class="glass-card rounded-2xl overflow-hidden group flex flex-col relative border border-transparent hover:border-pink-500/20 prod-card">
+                <span class="absolute top-3 left-3 z-20 badge-sale text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md">SALE</span>
+                <div class="aspect-square w-full bg-gray-900/50 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=500&q=80"
+                         alt="Sichqoncha" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-3 sm:p-4 flex flex-col flex-grow gap-3">
+                    <div>
+                        <span class="text-[9px] font-bold text-green-400 uppercase tracking-widest">aksessuar</span>
+                        <h3 class="text-xs sm:text-sm font-bold text-white mt-0.5 line-clamp-2">Simsiz Ergonometrik O'yin Sichqonchasi</h3>
+                        <p class="text-sm sm:text-base font-black text-green-400 mt-1">280,000 so'm</p>
+                    </div>
+                    <button onclick="window.addStaticAccessoryToCart('Simsiz Ergonometrik Sichqoncha', 280000, 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=500&q=80')"
+                            class="btn-neon w-full py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wide touch-btn flex items-center justify-center gap-1.5">
+                        Sotib olish <i class="fa-solid fa-basket-shopping"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Aksessuar 3 -->
+            <div class="glass-card rounded-2xl overflow-hidden group flex flex-col relative border border-transparent hover:border-blue-500/20 prod-card">
+                <span class="absolute top-3 left-3 z-20 badge-new text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md">NEW</span>
+                <div class="aspect-square w-full bg-gray-900/50 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=500&q=80"
+                         alt="Quloqchin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-3 sm:p-4 flex flex-col flex-grow gap-3">
+                    <div>
+                        <span class="text-[9px] font-bold text-green-400 uppercase tracking-widest">aksessuar</span>
+                        <h3 class="text-xs sm:text-sm font-bold text-white mt-0.5 line-clamp-2">Simsiz ANC Premium Quloqchin</h3>
+                        <p class="text-sm sm:text-base font-black text-green-400 mt-1">790,000 so'm</p>
+                    </div>
+                    <button onclick="window.addStaticAccessoryToCart('Simsiz ANC Premium Quloqchin', 790000, 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=500&q=80')"
+                            class="btn-neon w-full py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wide touch-btn flex items-center justify-center gap-1.5">
+                        Sotib olish <i class="fa-solid fa-basket-shopping"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Aksessuar 4 -->
+            <div class="glass-card rounded-2xl overflow-hidden group flex flex-col relative border border-transparent hover:border-green-500/20 prod-card">
+                <div class="aspect-square w-full bg-gray-900/50 overflow-hidden">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxIHEhUSBxMWFhUXFxgbGBYYFRgdGBkXGB0XGBgTFxkYHSggGhsxHBcXITYhJikrLi46GCAzODMtNyg5Li0BCgoKDg0OGBAQFy0eHx0vLS0tKy0tLS0tLSstLTctNy0uLzAtLS0tLS0tNzcuNzEuLS0tMS0tLS04KzI4Ky03K//AABEIAOEA4QMBIgACEQEDEQH/xAAcAAEAAgIDAQAAAAAAAAAAAAAABgcFCAEDBAL/xABMEAABAwIDBQUCCAoGCwEAAAABAAIDBBEFBiEHEjFBURMiYXGRMoEUFSNCUmKSoQgWJDNDcoKxwfA0U3Oio+E1RFRjg5Oys8LD0UX/xAAYAQEBAQEBAAAAAAAAAAAAAAAAAQIDBP/EAB8RAQEAAgICAwEAAAAAAAAAAAABAhESITFBAyJRkf/aAAwDAQACEQMRAD8Ao1ERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERARF20tO+re2OmaXPe4Na0cS5xsAPG5QdSK/qHYxTT0DY6txbVe127dQHOA7hb86PQDkdL6XIVN5pytVZVl7LF2Wv7LxrG8dWOtr5aEcwEGFREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQfcMTp3BsLS5ziA1oBJJOgaANSb8lsdkvZizLcEcr2tdXWJc46hpd+jZfQWHd3ud3cjpH9hWReyAxTGG24/B2u004Gc394b7z0KuSFxkJc70ufTz43XPP7Ti3heN28EGKNaCK60bmi7rmw01Op4ddVrbtQzq7N9T+Tk/Bo7iJvC/WUg8zyvwAHO97f22ZkhwakMLheona5rACQWxnR8jiOWtgOZPgVrYnx8tfbsz47+s0IiLowIvVQYdNiTt3DopJXfRjY5x9GgqU0eyzF6sAso3NB+m+NnqHOB+5BDEU+l2PYvGLtgY7wE0d/vcAotjmW6vADbGKeSK5sHOb3SejXjuu9xQYpERAREQEXK4QEREBERAREQEREBERAREQFIdn+EwY3iFPBixcInu7waCS6wLtw7urQbWLuQudOIjy2B2Q5K+IYfhWIN/KJmizSNYojru25OOhPTQaa3lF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nb2mn6L2nVp8/cssJwevotQsr5kqMrzCbC3WPBzDqx7fovHMfeOS2MyNnqlzcy1OeznAu+Fx7w6lh+e3xGo5gLFmm5Uy7W/JxQuPQBeOsdKxt6FrHu6Plexv2msefuUYxLEsajB+LaCkJ5E1TnD0c2O/qFlfCY3v4rB5kzfRZZaTi87WutcRNO9KelmDX3mw8VCI8MzBj8hbmWoNHBu6CmdGHOdcWZdji8C1zckju2tqu6k2T4bT61bZZ3E3LpJTqT/Z7v33V1PabrC4/mnG86N3Mp0c8FO4aSW3XyNPAiV1mtaRbRh/aIWAw3YhiVTY1r4IRzBeXOHuYCD9pbC0DWxRMbFo1rWtA6Botb7l8SF9+6W28vPjf3cOnJOX4cVTUWweCFpOJVckhAJtGxrBpyu7eK8GX9j1LiLS+aolIvaw3QeAPEtN+PgrubL1F/3KF4ZiMWXzM3FHtjaHWaXva0O3SWggvIF7bul+a53PKfJjPV27Y/Hjfizvua/nhV217ItNlaGnkwdpAc97JCXOJJsHMOpIHB/ABVcrr2u5xoMdojT0czXytkY9oG8dRdps5rSz2XO+eqUXoeYREQEREBERAREQEREBERAREQEREBERAXZBO6mcH07i1zTcOaSHA9QRqCutEFjYDtkxHDAG1/Z1LR/WCz7dN9lr+bgSpPTbeWH+lUBHi2ov9xjH71SSKai7q+YNt1JVvayop5ImE96QvDg0dd1rbn3f5L6xDa9h9PpTCaXyZut9XkH7lQiKcYbq/sE20UJhecUjljeHncjb3y5mhDt6zQDckW8BqV4cS27xN/0VROd4yyBv91odf1VHonGHKrIxLbTidXcUvYwjluR3cPe8kH0UHxrGqjHZO1xaQyPta5twHgAAseiuobERFUEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREH//2Q=="
+                         alt="Kabel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-3 sm:p-4 flex flex-col flex-grow gap-3">
+                    <div>
+                        <span class="text-[9px] font-bold text-green-400 uppercase tracking-widest">aksessuar</span>
+                        <h3 class="text-xs sm:text-sm font-bold text-white mt-0.5 line-clamp-2">Type-C 100W Tezkor O'tkazuvchi Kabel</h3>
+                        <p class="text-sm sm:text-base font-black text-green-400 mt-1">95,000 so'm</p>
+                    </div>
+                    <button onclick="window.addStaticAccessoryToCart('Type-C 100W Kabel', 95000, 'https://images.unsplash.com/photo-1625805708102-edd01da74d00?auto=format&fit=crop&w=500&q=80')"
+                            class="btn-neon w-full py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wide touch-btn flex items-center justify-center gap-1.5">
+                        Sotib olish <i class="fa-solid fa-basket-shopping"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="py-12 md:py-20 bg-[#060a14] border-t border-white/4 relative overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-green-500/4 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div class="space-y-5">
+                <span class="section-label">// Biz Haqimizda</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">Premium Sifat Va Ishonchli Xizmat</h2>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    77 Store jamoasi ko'p yillardan buyon mijozlarga eng zamonaviy kompyuterlar, noutbuklar va yuqori sifatli aksessuarlarni taqdim etib keladi. Bizning maqsadimiz — har bir mijoz ehtiyojiga mos keluvchi mukammal texnikani topish va kafolatlangan xizmat ko'rsatishdir.
+                </p>
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <div class="glass-card p-4 rounded-xl text-center">
+                        <p class="text-2xl font-black text-green-400 stat-num">99%</p>
+                        <p class="text-[10px] font-medium text-gray-500 uppercase tracking-wider mt-1">Mamnun Mijozlar</p>
+                    </div>
+                    <div class="glass-card p-4 rounded-xl text-center">
+                        <p class="text-2xl font-black text-blue-400 stat-num">24/7</p>
+                        <p class="text-[10px] font-medium text-gray-500 uppercase tracking-wider mt-1">Mijozlarni Qo'llash</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card p-3 rounded-2xl border border-white/5">
+                <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80"
+                     alt="Ishchi muhit" class="w-full h-48 sm:h-64 object-cover rounded-xl">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-[#03050c] border-t border-white/4 pt-10 pb-28 md:pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pb-8">
+            <div class="col-span-2 sm:col-span-1 space-y-3">
+                <div class="text-xl font-extrabold">
+                    <span class="text-white">77</span><span class="text-green-500">Store</span>
+                </div>
+                <p class="text-xs text-gray-500 leading-relaxed">Premium darajadagi zamonaviy qurilmalar va aksessuarlar do'koni.</p>
+                <div class="flex gap-3 text-gray-400 text-base pt-1">
+                    <a href="#" class="w-8 h-8 flex items-center justify-center hover:text-blue-400 transition-colors"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" class="w-8 h-8 flex items-center justify-center hover:text-pink-400 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-8 h-8 flex items-center justify-center hover:text-red-400 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-[10px] font-bold text-white uppercase tracking-widest mb-3">Tezkor Linklar</h5>
+                <ul class="space-y-2 text-xs text-gray-500">
+                    <li><a href="#shop" class="hover:text-green-400 transition-colors">Katalog</a></li>
+                    <li><a href="#shop" class="hover:text-green-400 transition-colors">Kategoriyalar</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-[10px] font-bold text-white uppercase tracking-widest mb-3">Mijozlar Uchun</h5>
+                <ul class="space-y-2 text-xs text-gray-500">
+                    <li><a href="#accessories-section" class="hover:text-green-400 transition-colors">Yetkazib berish</a></li>
+                    <li><a href="#about" class="hover:text-green-400 transition-colors">Kafolat</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-[10px] font-bold text-white uppercase tracking-widest mb-3">Tizim Holati</h5>
+                <div class="bg-white/3 border border-white/6 rounded-xl p-2.5 flex items-center gap-2 text-xs text-gray-400">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse flex-shrink-0"></span>
+                    <span>Xavfsiz ulanish faol</span>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/4 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center">
+            <p class="text-[11px] text-gray-600">© 2026 77 Store. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== MOBILE BOTTOM NAV ===== -->
+<nav class="bottom-nav md:hidden">
+    <div class="flex items-center justify-around px-2 py-2">
+        <a href="#" class="flex flex-col items-center gap-0.5 text-gray-400 hover:text-white px-3 py-1.5">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[9px] font-medium">Bosh</span>
+        </a>
+        <a href="#shop" class="flex flex-col items-center gap-0.5 text-gray-400 hover:text-green-400 px-3 py-1.5">
+            <i class="fa-solid fa-grid-2 text-lg"></i>
+            <span class="text-[9px] font-medium">Katalog</span>
+        </a>
+        <button id="cart-btn-bottom" class="flex flex-col items-center gap-0.5 relative px-3 py-1.5">
+            <div class="w-12 h-12 -mt-6 bg-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30">
+                <i class="fa-solid fa-basket-shopping text-black text-lg"></i>
+            </div>
+            <span id="cart-count-bottom" class="absolute top-0 right-1 bg-red-500 text-white text-[9px] font-black rounded-full w-4 h-4 flex items-center justify-center">0</span>
+            <span class="text-[9px] font-medium text-gray-400">Savat</span>
+        </button>
+        <a href="#accessories-section" class="flex flex-col items-center gap-0.5 text-gray-400 hover:text-green-400 px-3 py-1.5">
+            <i class="fa-solid fa-headphones text-lg"></i>
+            <span class="text-[9px] font-medium">Aksessuar</span>
+        </a>
+        <a href="#about" class="flex flex-col items-center gap-0.5 text-gray-400 hover:text-green-400 px-3 py-1.5">
+            <i class="fa-solid fa-circle-info text-lg"></i>
+            <span class="text-[9px] font-medium">Haqida</span>
+        </a>
+    </div>
+</nav>
+
+<!-- ===== CART MODAL ===== -->
+<div id="cart-modal" class="fixed inset-0 z-50 modal-overlay flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+    <div class="cart-modal-inner glass border border-white/8 flex flex-col modal-slide">
+        <!-- Handle -->
+        <div class="flex justify-center pt-3 pb-1 sm:hidden">
+            <div class="w-10 h-1 bg-white/20 rounded-full"></div>
+        </div>
+        <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-white/6">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-basket-shopping text-green-500"></i> Sizning Savatchangiz
+            </h3>
+            <button id="close-cart-btn" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white rounded-full hover:bg-white/5 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-list" class="overflow-y-auto flex-grow px-4 py-3 space-y-2.5">
+            <p class="text-center text-gray-500 text-sm py-8">Savatchangiz bo'sh.</p>
+        </div>
+
+        <div class="border-t border-white/6 px-4 py-4 space-y-3">
+            <div class="flex justify-between font-bold text-white">
+                <span class="text-sm">Umumiy miqdor:</span>
+                <span id="cart-total-price" class="text-green-400 font-black">0 so'm</span>
+            </div>
+            <form id="checkout-form" class="space-y-2.5 hidden">
+                <input type="text" id="order-name" required placeholder="To'liq ismingiz"
+                       class="w-full bg-white/4 border border-white/8 rounded-xl px-4 py-3 text-sm text-white touch-btn">
+                <input type="tel" id="order-phone" required placeholder="Telefon raqamingiz"
+                       class="w-full bg-white/4 border border-white/8 rounded-xl px-4 py-3 text-sm text-white touch-btn">
+                <input type="text" id="order-address" required placeholder="Yetkazib berish manzili"
+                       class="w-full bg-white/4 border border-white/8 rounded-xl px-4 py-3 text-sm text-white touch-btn">
+                <button type="submit" class="btn-neon w-full py-3.5 rounded-xl text-sm font-bold touch-btn">Buyurtmani Tasdiqlash ✓</button>
+            </form>
+            <button id="toggle-checkout-btn" class="w-full bg-white/6 hover:bg-white/10 border border-white/8 text-white font-bold text-sm py-3.5 rounded-xl transition-colors touch-btn">
+                Xaridni rasmiylashtirish →
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ADMIN MODAL ===== -->
+<div id="admin-modal" class="fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4 hidden">
+    <div class="admin-modal-inner glass border border-white/8 relative overflow-y-auto modal-slide">
+        <button id="close-admin-btn" class="sticky top-3 right-3 float-right w-9 h-9 flex items-center justify-center text-gray-400 hover:text-white rounded-full hover:bg-white/8 transition-colors z-10 m-3">
+            <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+        <div class="px-5 pt-5 pb-3 border-b border-white/6 flex items-center justify-between flex-wrap gap-3">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-sliders text-green-500"></i> Baza Boshqaruvi
+            </h3>
+            <a href="admin.html" target="_blank"
+               class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3 py-2 rounded-lg flex items-center gap-2 transition-colors">
+                <i class="fa-solid fa-clipboard-list"></i> Buyurtmalarni ko'rish
+            </a>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 p-5">
+            <div>
+                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Yangi Tovar Qo'shish</h4>
+                <form id="add-product-form" class="space-y-3">
+                    <div>
+                        <label class="block text-[11px] font-medium text-gray-400 mb-1.5">Mahsulot Nomi</label>
+                        <input type="text" id="prod-name" required
+                               class="w-full bg-white/4 border border-white/8 rounded-xl px-4 py-3 text-sm text-white touch-btn">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-medium text-gray-400 mb-1.5">Narxi (so'm)</label>
+                            <input type="number" id="prod-price" required
+                                   class="w-full bg-white/4 border border-white/8 rounded-xl px-4 py-3 text-sm text-white touch-btn">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-medium text-gray-400 mb-1.5">Kategoriya</label>
+                            <select id="prod-category" class="w-full bg-white/4 border border-white/8 rounded-xl px-4 py-3 text-sm text-white touch-btn">
+                                <option value="kompyuter">Kompyuter</option>
+                                <option value="noutbook">Noutbuk</option>
+                                <option value="aksessuar">Aksessuar</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-medium text-gray-400 mb-1.5">Rasm URL Havolasi</label>
+                        <input type="url" id="prod-img" required
+                               class="w-full bg-white/4 border border-white/8 rounded-xl px-4 py-3 text-sm text-white touch-btn">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-medium text-gray-400 mb-1.5">Badge (Nishon)</label>
+                        <input type="text" id="prod-badge" placeholder="Masalan: Yangi, Sale, -15%"
+                               class="w-full bg-white/4 border border-white/8 rounded-xl px-4 py-3 text-sm text-white touch-btn">
+                    </div>
+                    <button type="submit" class="btn-neon w-full py-3.5 rounded-xl text-sm font-bold touch-btn">Bazaga Saqlash</button>
+                </form>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Mavjud Mahsulotlar</h4>
+                <div id="admin-products-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+                    <p class="text-xs text-gray-500">Yuklanmoqda...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCA1qLmBoeUE-tLoyzhy-nJyd9_H_5nCmI",
+        authDomain: "kompyuter-xona.firebaseapp.com",
+        databaseURL: "https://kompyuter-xona-default-rtdb.firebaseio.com",
+        projectId: "kompyuter-xona",
+        storageBucket: "kompyuter-xona.firebasestorage.app",
+        messagingSenderId: "740465530702",
+        appId: "1:740465530702:web:738504a7b8cd96d19d701f"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const productsRef = ref(db, 'products');
+
+    let allProducts = [];
+    let cart = [];
+
+    // --- Toast ---
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('show');
+        void t.offsetWidth;
+        t.classList.add('show');
+    }
+
+    // --- Admin auth ---
+    function openAdminPrompt() {
+        const code = prompt("Admin boshqaruv paneliga kirish parolini kiriting:");
+        if (code === "7777") {
+            document.getElementById('admin-modal').classList.remove('hidden');
+        } else if (code !== null) {
+            showToast("❌ Xato parol kiritildi!");
+        }
+    }
+
+    document.getElementById('admin-panel-btn').addEventListener('click', openAdminPrompt);
+    document.getElementById('admin-panel-btn-desktop').addEventListener('click', openAdminPrompt);
+    document.getElementById('close-admin-btn').addEventListener('click', () => {
+        document.getElementById('admin-modal').classList.add('hidden');
+    });
+
+    // --- Cart open/close ---
+    function openCart() { document.getElementById('cart-modal').classList.remove('hidden'); }
+    function closeCart() { document.getElementById('cart-modal').classList.add('hidden'); }
+
+    document.getElementById('cart-btn').addEventListener('click', openCart);
+    document.getElementById('cart-btn-desktop').addEventListener('click', openCart);
+    document.getElementById('cart-btn-bottom').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+
+    // Tap outside modal to close
+    document.getElementById('cart-modal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('cart-modal')) closeCart();
+    });
+    document.getElementById('admin-modal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('admin-modal'))
+            document.getElementById('admin-modal').classList.add('hidden');
+    });
+
+    // --- Firebase products ---
+    onValue(productsRef, (snapshot) => {
+        const data = snapshot.val();
+        allProducts = [];
+        if (data) {
+            for (let key in data) allProducts.push({ id: key, ...data[key] });
+        }
+        renderUserProducts(allProducts);
+        renderAdminProducts(allProducts);
+    });
+
+    // --- Filter ---
+    window.filterProducts = function(category, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('bg-green-500', 'text-black');
+            b.classList.add('bg-white/5', 'text-gray-300');
+        });
+        if (btn) {
+            btn.classList.remove('bg-white/5', 'text-gray-300');
+            btn.classList.add('bg-green-500', 'text-black');
+        }
+        const filtered = category === 'all' ? allProducts : allProducts.filter(p => p.category === category);
+        renderUserProducts(filtered);
+    };
+
+    // --- Render user products ---
+    function renderUserProducts(products) {
+        const grid = document.getElementById('products-grid');
+        if (products.length === 0) {
+            grid.innerHTML = `<div class="col-span-full text-center text-gray-500 py-12 text-sm">Hozircha do'konda mahsulot mavjud emas.</div>`;
+            return;
+        }
+        grid.innerHTML = products.map(p => {
+            const badge = p.badge ? `<span class="absolute top-2.5 left-2.5 z-20 bg-green-500 text-black text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md">${p.badge}</span>` : '';
+            return `
+            <div class="glass-card rounded-2xl overflow-hidden group flex flex-col relative border border-transparent hover:border-green-500/20 prod-card">
+                ${badge}
+                <div class="aspect-square w-full bg-gray-900/50 overflow-hidden relative">
+                    <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=500&q=80'">
+                </div>
+                <div class="p-3 sm:p-4 flex flex-col flex-grow gap-3">
+                    <div>
+                        <span class="text-[9px] font-bold text-green-400 uppercase tracking-widest">${p.category}</span>
+                        <h3 class="text-xs sm:text-sm font-bold text-white mt-0.5 line-clamp-2 group-hover:text-green-400 transition-colors">${p.name}</h3>
+                        <p class="text-sm sm:text-base font-black text-green-400 mt-1">${p.price.toLocaleString()} so'm</p>
+                    </div>
+                    <button onclick="window.localAddToCart('${p.id}')"
+                            class="btn-neon w-full py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wide touch-btn flex items-center justify-center gap-1.5">
+                        Savatga <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    // --- Render admin products ---
+    function renderAdminProducts(products) {
+        const list = document.getElementById('admin-products-list');
+        if (products.length === 0) {
+            list.innerHTML = `<p class="text-xs text-gray-500 py-4">Bazada hech qanday mahsulot yo'q.</p>`;
+            return;
+        }
+        list.innerHTML = '';
+        products.forEach(p => {
+            const item = document.createElement('div');
+            item.className = "flex items-center justify-between bg-white/3 border border-white/6 p-3 rounded-xl text-xs";
+            item.innerHTML = `
+                <div class="flex items-center gap-3 flex-1 min-w-0">
+                    <img src="${p.img}" class="w-10 h-10 object-cover rounded-lg bg-gray-800 flex-shrink-0"
+                         onerror="this.src='https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=50&q=80'">
+                    <div class="min-w-0">
+                        <p class="font-bold text-white line-clamp-1">${p.name}</p>
+                        <p class="text-green-400 mt-0.5">${p.price.toLocaleString()} so'm</p>
+                    </div>
+                </div>`;
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = "ml-2 w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-400 transition-colors flex-shrink-0";
+            deleteBtn.innerHTML = `<i class="fa-regular fa-trash-can"></i>`;
+            deleteBtn.addEventListener('click', () => {
+                if (confirm(`"${p.name}" mahsulotini bazadan o'chirmoqchimisiz?`)) {
+                    remove(ref(db, `products/${p.id}`));
+                }
+            });
+            item.appendChild(deleteBtn);
+            list.appendChild(item);
+        });
+    }
+
+    // --- Cart logic ---
+    window.localAddToCart = function(id) {
+        const p = allProducts.find(p => p.id === id);
+        if (p) { cart.push(p); updateCartUI(); showToast(`✓ "${p.name}" savatga qo'shildi`); }
+    };
+
+    window.addStaticAccessoryToCart = function(name, price, img) {
+        cart.push({ id: 'static_' + Date.now(), name, price, img, category: 'aksessuar' });
+        updateCartUI();
+        showToast(`✓ "${name}" savatga qo'shildi`);
+    };
+
+    window.removeFromCart = function(index) {
+        cart.splice(index, 1);
+        updateCartUI();
+    };
+
+    function updateCartBadge(count) {
+        ['cart-count', 'cart-count-desktop', 'cart-count-bottom'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.textContent = count;
+                el.classList.add('cart-badge-pulse');
+                setTimeout(() => el.classList.remove('cart-badge-pulse'), 300);
+            }
+        });
+    }
+
+    function updateCartUI() {
+        updateCartBadge(cart.length);
+        const listContainer = document.getElementById('cart-items-list');
+        const totalEl = document.getElementById('cart-total-price');
+        if (cart.length === 0) {
+            listContainer.innerHTML = '<p class="text-center text-gray-500 text-sm py-8">Savatchangiz bo\'sh.</p>';
+            totalEl.textContent = "0 so'm";
+            document.getElementById('checkout-form').classList.add('hidden');
+            document.getElementById('toggle-checkout-btn').classList.remove('hidden');
+            return;
+        }
+        let total = 0;
+        listContainer.innerHTML = '';
+        cart.forEach((item, i) => {
+            total += item.price;
+            listContainer.insertAdjacentHTML('beforeend', `
+                <div class="flex items-center gap-3 bg-white/3 border border-white/6 p-3 rounded-xl">
+                    <img src="${item.img}" class="w-10 h-10 object-cover rounded-lg bg-gray-800 flex-shrink-0"
+                         onerror="this.src='https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=50&q=80'">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-bold text-white line-clamp-1">${item.name}</p>
+                        <p class="text-xs text-green-400 mt-0.5">${item.price.toLocaleString()} so'm</p>
+                    </div>
+                    <button onclick="window.removeFromCart(${i})" class="w-8 h-8 flex items-center justify-center text-red-500 hover:text-red-400 transition-colors flex-shrink-0">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                </div>`);
+        });
+        totalEl.textContent = total.toLocaleString() + " so'm";
+    }
+
+    document.getElementById('toggle-checkout-btn').addEventListener('click', () => {
+        if (cart.length === 0) { showToast("⚠️ Avval savatga tovar qo'shing!"); return; }
+        document.getElementById('checkout-form').classList.remove('hidden');
+        document.getElementById('toggle-checkout-btn').classList.add('hidden');
+    });
+
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ordersRef = ref(db, 'orders');
+        const itemsString = cart.map(i => `${i.name} (${i.price.toLocaleString()} so'm)`).join(', ');
+        const finalPrice = cart.reduce((s, i) => s + i.price, 0);
+        const payload = {
+            name: document.getElementById('order-name').value,
+            phone: document.getElementById('order-phone').value,
+            subject: `🛒 Yangi Savat Xaridi (${cart.length} ta mahsulot)`,
+            email: document.getElementById('order-address').value,
+            message: `Buyurtma: [ ${itemsString} ]. Jami: ${finalPrice.toLocaleString()} so'm`,
+            date: new Date().toISOString(),
+            read: false
+        };
+        push(ordersRef, payload)
+            .then(() => {
+                showToast("✅ Buyurtma muvaffaqiyatli qabul qilindi!");
+                cart = [];
+                updateCartUI();
+                document.getElementById('checkout-form').reset();
+                closeCart();
+            })
+            .catch(err => alert("Xatolik: " + err.message));
+    });
+
+    document.getElementById('add-product-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newProduct = {
+            name: document.getElementById('prod-name').value,
+            price: parseFloat(document.getElementById('prod-price').value),
+            category: document.getElementById('prod-category').value,
+            img: document.getElementById('prod-img').value,
+            badge: document.getElementById('prod-badge').value || ""
+        };
+        push(productsRef, newProduct)
+            .then(() => {
+                showToast("✅ Mahsulot bazaga saqlandi!");
+                document.getElementById('add-product-form').reset();
+            })
+            .catch((err) => alert("Xatolik: " + err.message));
+    });
+</script>
+</body>
+</html>
